@@ -2,7 +2,7 @@
 
 > Journal des actions réalisées et de l'avancement des phases.
 > Dernière mise à jour : 27/12/2026
-> Branche de travail : `feat/web-mvp`
+> Branche de travail : `feat/web-mvp` (fusionnée dans `main` en fin de lot)
 > Plan de référence : [`PLAN_WEB_REACT.md`](./PLAN_WEB_REACT.md)
 
 ---
@@ -12,15 +12,17 @@
 | Phase | Intitulé | Statut | Estimation | Commentaire |
 | --- | --- | --- | --- | --- |
 | 0 | Cadrage & validation | ✅ Terminé | 0,5 j | Valeurs par défaut validées, catégorie Tech / Wi-Fi retirée, interface FR + EN |
-| 1 | Fondations techniques & i18n | ✅ Terminé | 1 j | Tailwind 4, Leaflet, PWA, i18n FR/EN, écran d'accueil, tests |
-| 2 | Carte interactive | ⏳ À faire | 1,5 j | Leaflet plein écran, géolocalisation, clustering, sélecteur de ville |
-| 3 | Couche services OSM & cache | ⬜ À faire | 2 j | Overpass, Nominatim, cache, Haversine |
-| 4 | Fonctionnalités métier | ⬜ À faire | 2 j | Filtres, rayon, recherche, fiches lieux, itinéraires |
-| 5 | Finition UX, PWA & responsive | ⬜ À faire | 1,5 j | États, accessibilité, PWA |
-| 6 | Tests & qualité | ⬜ À faire | 1 j | Unitaires, composants, E2E Playwright |
-| 7 | Déploiement & documentation | ⬜ À faire | 0,5–1 j | Vercel, README, captures |
+| 1 | Fondations techniques & i18n | ✅ Terminé | 1 j | Tailwind 4, Leaflet, PWA, i18n FR/EN, premier écran, tests |
+| 2 | Carte interactive | ✅ Terminé | 1,5 j | Leaflet plein écran, clustering, marqueurs colorés, géolocalisation, sélecteur de ville, bottom sheet mobile |
+| 3 | Couche services OSM & cache | ✅ Terminé | 2 j | Overpass + secours, Nominatim throttle 1 req/s, cache TTL, Haversine, erreurs typées |
+| 4 | Fonctionnalités métier | ✅ Terminé | 2 j | Filtres catégories + rayon 1/3/5 km, recherche manuelle, tri, fiche lieu, copie GPS, itinéraires |
+| 5 | Finition UX, PWA & responsive | ✅ Terminé | 1,5 j | États chargement/vide/erreur/hors-ligne, accessibilité, Workbox tuiles, responsive, SEO |
+| 6 | Tests & qualité | ✅ Terminé | 1 j | 100 tests Vitest (16 fichiers), 4 scénarios E2E Playwright, lint et build verts |
+| 7 | Déploiement & documentation | ✅ Terminé (config) | 0,5–1 j | `vercel.json`, CI GitHub Actions, README, captures ; import Vercel à faire avec un compte |
 
 Légende : ✅ Terminé · 🔄 En cours · ⏳ À faire (prochaine étape) · ⬜ À faire
+
+> **Déploiement Vercel** : la configuration et la procédure sont livrées, mais le déploiement effectif nécessite un compte / token Vercel non disponible dans l'environnement de développement. Voir `frontend/README.md`, section « Déploiement Vercel ».
 
 ---
 
@@ -43,17 +45,36 @@ Légende : ✅ Terminé · 🔄 En cours · ⏳ À faire (prochaine étape) · �
 | 27/12/2026 | Phase 1 | Vérifications : `npm run build` ✅, `npm test` ✅ (12 tests), `npm run lint` ✅, contrôle visuel navigateur FR/EN ✅ | — | ✅ |
 | 27/12/2026 | Documentation | Mise à jour du README frontend (scripts, structure, APIs) | `frontend/README.md` | ✅ |
 | 27/12/2026 | Phase 1 | Commit de la phase 1 et publication sur `origin/feat/web-mvp` | `9fba42d` | ✅ |
+| 27/12/2026 | Phases 2–3 | Couche géo & services : `haversineKm`, `bboxAround`, formatage, presse-papiers, géolocalisation ; `OsmApiError`, cache `localStorage` TTL, requête Overpass QL `nwr` + parsing + endpoint de secours + timeout 25 s, client Nominatim avec file d'attente 1100 ms, `searchPlaces` (cache 24 h + filtre Haversine) et `geocodePlaces` (cache 7 j) | `frontend/src/lib/`, `frontend/src/services/`, `frontend/src/types/` | ✅ |
+| 27/12/2026 | Phase 2 | Carte Leaflet plein écran : `MapContainer`, tuiles OSM, zoom, échelle, attribution, `MarkerClusterGroup` (marqueurs SVG colorés par catégorie), sélection sans recentrage inutile, marqueur utilisateur, recentrage `flyTo` sur jeton | `frontend/src/features/map/MapView.tsx`, `markerIcons.ts`, `frontend/src/index.css` | ✅ |
+| 27/12/2026 | Phase 4 | Fonctionnalités métier : filtres catégories, rayon 1/3/5 km, sélecteur Lomé/Sotouboua, recherche Nominatim sur soumission, tri Haversine, liste synchronisée avec la carte, fiche lieu (copie GPS, itinéraires Google Maps / OSM), toasts, panneau desktop / bottom sheet mobile | `frontend/src/features/explorer/MapExplorerPage.tsx`, `filters/`, `search/`, `places/`, `components/Toast.tsx` | ✅ |
+| 27/12/2026 | Phase 5 | Finition : états chargement / vide / sans catégorie / erreur avec « Réessayer », bannière hors-ligne (`useOnlineStatus`), messages d'erreur dédiés Overpass et Nominatim, libellés ARIA, focus, PWA Workbox avec cache tuiles `CacheFirst` (500 entrées, 7 jours), métadonnées SEO/OG et `noscript` | `frontend/src/hooks/`, `frontend/src/features/`, `frontend/src/i18n/messages/`, `frontend/vite.config.ts`, `frontend/index.html` | ✅ |
+| 27/12/2026 | Qualité | Recherche initiale différée d'une microtâche pour éviter le double appel Overpass sous React `StrictMode` en développement ; recentrage conditionnel d'un marqueur déjà visible ; alerte « carte déplacée » masquée pendant la consultation d'une fiche | `MapExplorerPage.tsx`, `MapView.tsx` | ✅ |
+| 27/12/2026 | Phase 6 | Tests unitaires et composants ajoutés : géo, format, cache, Overpass, Nominatim, places, géolocalisation, `FiltersPanel`, `PlaceSearch`, `PlaceList`, `PlaceDetails`, `MapExplorerPage`, coque `App` — **16 fichiers, 100 tests verts** | `frontend/src/**/*.test.*` | ✅ |
+| 27/12/2026 | Phase 6 | Tests E2E Playwright avec APIs mockées (tuiles, Overpass, Nominatim) : parcours complet + copie GPS + itinéraires, filtres/cache/rayon/recherche de quartier/changement de ville, géolocalisation + itinéraire, bottom sheet mobile + bascule FR → EN — **4 scénarios verts** | `frontend/playwright.config.ts`, `frontend/e2e/explorer.spec.ts` | ✅ |
+| 27/12/2026 | Phase 6 | Vérifications : `npm test` ✅ 100 tests, `npm run test:e2e` ✅ 4 scénarios, `npm run lint` ✅ sans avertissement, `npm run build` ✅ (PWA Workbox, precache 18 entrées) | — | ✅ |
+| 27/12/2026 | Phase 7 | Configuration de déploiement Vercel (framework Vite, sortie `dist`, réécriture SPA, en-tête `sw.js`) et workflow CI GitHub Actions (lint, tests, build, E2E) | `frontend/vercel.json`, `.github/workflows/ci-web.yml` | ✅ |
+| 27/12/2026 | Phase 7 | Documentation complète : README racine et README frontend (fonctionnalités, structure, APIs/quotas, cache, tests, déploiement, limites connues) ; captures desktop et mobile dans `docs/captures/` | `README.md`, `frontend/README.md`, `docs/captures/` | ✅ |
+| 27/12/2026 | Phase 7 | Commit de livraison des phases 2 à 7 sur `feat/web-mvp` | `81882d6` | ✅ |
+| 27/12/2026 | Livraison | Journal mis à jour avec le hash de livraison, fusion `feat/web-mvp` → `main` et publication des deux branches | commit de suivi `docs` | ✅ |
 
 ---
 
 ## 3. Décisions et points de repère
 
 - **Langue** : français par défaut, anglais disponible via le sélecteur de l'en-tête ; choix mémorisé dans `localStorage` sous la clé `presdemoi.lang`.
-- **Catégories retenues** : Santé (`#d21034`), Banques & transfert (`#b7791f`), Carburant (`#2563eb`), Alimentation (`#0f8a5f`). Catégorie Tech / Wi-Fi retirée du périmètre.
+- **Catégories retenues** : Santé (`#d21034`), Banques & transfert (`#b7791f`), Carburant (`#2563eb`), Alimentation (`#0f8a5f`). Catégorie Tech / Wi-Fi retirée du périmètre (ni filtre, ni requête Overpass).
 - **Zones** : Lomé `6.1375, 1.2125` (par défaut, zoom 12), Sotouboua `8.5667, 0.9833` (zoom 14).
-- **PWA** : `vite-plugin-pwa` avec `registerType: 'autoUpdate'`, manifest FR, thème `#006a4e`.
-- **leaflet.markercluster v2.0.0** : ne fournit que `dist/MarkerCluster.Default.css` (pas de `MarkerCluster.css`).
-- **Tests** : Vitest + Testing Library + jsdom ; les tests sont colocalisés à côté du code.
+- **Rayons** : 1, 3 (défaut) et 5 km ; la bbox Overpass est un carré, le filtre final applique Haversine sur le rayon réel.
+- **Overpass** : endpoints `overpass-api.de` puis secours `overpass.kumi.systems` ; timeout client 25 s ; bascule automatique sur erreur ; aucun appel sur simple déplacement de carte.
+- **Cache** : `localStorage` préfixé `presdemoi.cache.` ; Overpass par clé `bbox (4 décimales) + catégories triées`, TTL 24 h ; Nominatim par clé `langue + requête normalisée`, TTL 7 jours (réponses non vides uniquement) ; erreurs jamais mises en cache.
+- **Nominatim** : soumission manuelle uniquement, file d'attente sérialisée, intervalle minimum 1 100 ms, timeout 15 s.
+- **PWA** : `vite-plugin-pwa` avec `registerType: 'autoUpdate'`, manifest FR, thème `#006a4e` ; cache tuiles Workbox `CacheFirst` (`osm-tiles`, 500 entrées max, 7 jours).
+- **leaflet.markercluster v2.0.0** : ne fournit que `dist/MarkerCluster.Default.css` (pas de `MarkerCluster.css`) ; import du groupe via `MarkerClusterGroup` depuis la racine du paquet.
+- **React StrictMode** : la recherche initiale est planifiée dans une microtâche annulable ; le premier effet (simulé puis nettoyé en développement) ne déclenche aucun appel réseau, un seul appel Overpass part au montage.
+- **Interaction carte / liste** : sélectionner un lieu déjà visible ne déplace pas la carte ; un lieu hors vue est recentré. L'alerte « La carte a bougé » n'apparaît que dans la liste de résultats, pas sur une fiche.
+- **Tests** : Vitest + Testing Library + jsdom ; `maxWorkers: 1` pour rester stable sur les machines chargées ; `e2e/**` exclu de Vitest. Playwright lance un serveur Vite dédié sur `127.0.0.1:4173` avec `--bypass-lock` pour cohabiter avec un serveur de développement sur 5173.
+- **Déploiement** : Vercel avec **Root Directory = `frontend`** ; le déploiement réel reste à faire avec un compte Vercel.
 
 ---
 
@@ -62,23 +83,28 @@ Légende : ✅ Terminé · 🔄 En cours · ⏳ À faire (prochaine étape) · �
 ```bash
 # Frontend
 cd frontend
-npm run dev        # serveur de développement (http://localhost:5173)
-npm run build      # typecheck + build production + PWA
-npm test           # tests Vitest
-npm run lint       # oxlint
+npm run dev          # serveur de développement (http://localhost:5173)
+npm run build        # typecheck + build production + PWA (dist/)
+npm run preview      # prévisualiser le build
+npm test             # tests Vitest (16 fichiers, 100 tests)
+npm run test:e2e     # tests Playwright (4 scénarios, Chromium requis)
+npm run lint         # oxlint
+npm run typecheck    # tsc -b
+
+# Premier lancement E2E
+npx playwright install chromium
 
 # Git
 git status
-git log --oneline
+git log --oneline --decorate -5
 ```
 
 ---
 
-## 5. Prochaines actions (Phase 2 — Carte interactive)
+## 5. Prochaines actions
 
-1. Créer `features/map/MapView.tsx` avec Leaflet / React-Leaflet plein écran (fond OSM, attribution, zoom, échelle).
-2. Ajouter la géolocalisation navigateur (`navigator.geolocation`) avec états accordée / refusée / indisponible et repli sur la ville par défaut.
-3. Implémenter le clustering des marqueurs (`leaflet.markercluster`) et les marqueurs colorés par catégorie.
-4. Ajouter le sélecteur de ville (Lomé / Sotouboua) et le recentrage.
-5. Adapter l'interface mobile (panneau / bottom sheet).
-6. Remplacer l'aperçu illustratif de l'accueil par la carte réelle.
+1. **Déployer sur Vercel** : importer le dépôt, définir Root Directory = `frontend`, vérifier l'URL publique et l'installation PWA sur mobile.
+2. **Valider les données terrain** à Lomé et Sotouboua (POI importants, mobile money rarement cartographié dans OSM).
+3. **Compléter les données OSM** si besoin (horaires, téléphones, adresses) pour enrichir les fiches.
+4. **Application mobile Flutter** et backend Laravel : hors périmètre du plan web, à planifier séparément.
+5. Optionnel : fournisseur de tuiles alternatif si l'audience dépasse un trafic raisonnable pour `tile.openstreetmap.org`.
