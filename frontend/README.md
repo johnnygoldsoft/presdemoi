@@ -1,32 +1,49 @@
-# React + TypeScript + Vite
+# presdemoi — Frontend web (React / TypeScript)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Portail web de l'**Annuaire & Carte de Services Locaux** : carte interactive Leaflet, recherche de services à proximité via les APIs ouvertes OpenStreetMap (Overpass + Nominatim), interface bilingue **français (défaut) / anglais**.
 
-Currently, two official plugins are available:
+Stack : React 19, TypeScript 7, Vite 8, Tailwind CSS 4, Leaflet + React-Leaflet, `vite-plugin-pwa`, Vitest + Testing Library.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Démarrer
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev        # http://localhost:5173
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Scripts
+
+| Script | Rôle |
+| --- | --- |
+| `npm run dev` | Serveur de développement Vite |
+| `npm run build` | Vérification TypeScript + build de production (`dist/`) avec Service Worker PWA |
+| `npm run preview` | Prévisualiser le build de production |
+| `npm test` | Tests unitaires et de composants (Vitest) |
+| `npm run test:watch` | Tests en mode watch |
+| `npm run lint` | Analyse statique (oxlint) |
+
+## Structure
+
+```
+src/
+  app/              # (à venir) providers, routing
+  components/       # BrandMark, LanguageSwitcher, AppHeader, AppFooter
+  features/home/    # Écran d'accueil (phase 1)
+  i18n/             # fr (défaut) + en, provider, hook useI18n()
+  lib/              # catégories OSM, zones pilotes, (à venir) haversine…
+  test/             # configuration et utilitaires de test
+  App.tsx           # composition de l'application
+  index.css         # Tailwind CSS 4 + tokens de design (@theme)
+```
+
+## Données & APIs (prévu aux phases suivantes)
+
+- **Tuiles** : OpenStreetMap (`tile.openstreetmap.org`) — attribution obligatoire, cache limité.
+- **POI** : Overpass API par zone + catégories, avec cache.
+- **Recherche** : Nominatim, soumission manuelle uniquement (max 1 req/s).
+- Catégories MVP : Santé, Banques & transfert, Carburant, Alimentation.
+
+## Documentation projet
+
+- Plan web React : `../docs/suivi/PLAN_WEB_REACT.md`
+- Suivi des actions : `../docs/suivi/SUIVI_PROJET.md`
