@@ -42,6 +42,7 @@ Légende : ✅ Terminé · 🔄 En cours · ⏳ À faire (prochaine étape) · �
 | 27/12/2026 | Phase 1 | Tests : 4 fichiers, 12 tests (dictionnaires FR/EN, bascule de langue, persistance, écran de base, catégories/zones) — tous verts | `frontend/src/**/*.test.*` | ✅ |
 | 27/12/2026 | Phase 1 | Vérifications : `npm run build` ✅, `npm test` ✅ (12 tests), `npm run lint` ✅, contrôle visuel navigateur FR/EN ✅ | — | ✅ |
 | 27/12/2026 | Documentation | Mise à jour du README frontend (scripts, structure, APIs) | `frontend/README.md` | ✅ |
+| 27/12/2026 | Phase 1 | Commit de la phase 1 et publication sur `origin/feat/web-mvp` | `9fba42d` | ✅ |
 
 ---
 
