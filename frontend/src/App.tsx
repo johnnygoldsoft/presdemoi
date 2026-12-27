@@ -1,17 +1,13 @@
-import { AppFooter } from './components/AppFooter'
 import { AppHeader } from './components/AppHeader'
-import { HomePage } from './features/home/HomePage'
+import { MapExplorerPage } from './features/explorer/MapExplorerPage'
 import { I18nProvider } from './i18n'
 
 export default function App() {
   return (
     <I18nProvider>
-      <div className="flex min-h-screen flex-col">
+      <div className="flex h-dvh flex-col overflow-hidden">
         <AppHeader />
-        <div className="flex-1">
-          <HomePage />
-        </div>
-        <AppFooter />
+        <MapExplorerPage />
       </div>
     </I18nProvider>
   )
