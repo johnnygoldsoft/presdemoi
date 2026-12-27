@@ -51,6 +51,7 @@ Pour le premier lancement des tests E2E : `npx playwright install chromium`.
 - **PWA & hors-ligne** : manifest, icônes, Service Worker (shell applicatif), cache limité des tuiles visitées et des résultats, bannière hors-ligne.
 - **États complets** : chargement, vide, sans catégorie, erreur avec bouton « Réessayer », toasts de confirmation.
 - **Responsive** : barre latérale sur ordinateur, bottom sheet repliable sur mobile.
+- **Identité visuelle premium** (style éditorial suisse) : palette papier ivoire / encre forêt / accent terre cuite, typographies **Newsreader** et **Manrope** auto-hébergées, icônes vectorielles **Lucide**, animations sobres 200–300 ms respectant `prefers-reduced-motion`.
 
 ## Respect des APIs publiques OpenStreetMap
 

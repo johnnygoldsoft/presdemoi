@@ -2,14 +2,15 @@ import L from 'leaflet'
 import { getCategory, type CategoryId } from '../../lib/categories'
 
 function pinSvg(color: string, selected: boolean): string {
-  const ring = selected
-    ? '<circle cx="17" cy="17" r="13" fill="none" stroke="#ffffff" stroke-width="2.5" />'
-    : ''
+  const halo = selected
+    ? '<circle cx="18" cy="16.5" r="9.8" fill="none" stroke="#fbf9f4" stroke-width="1.4" opacity="0.9" />'
+    : '<circle cx="18" cy="16.5" r="9.8" fill="none" stroke="#fbf9f4" stroke-width="1" opacity="0.4" />'
+
   return [
-    `<svg viewBox="0 0 34 42" width="100%" height="100%" aria-hidden="true" focusable="false">`,
-    ring,
-    `<path d="M17 0C7.6 0 0 7.6 0 17c0 12.7 17 25 17 25s17-12.3 17-25C34 7.6 26.4 0 17 0Z" fill="${color}" />`,
-    `<circle cx="17" cy="17" r="6.5" fill="#ffffff" />`,
+    `<svg viewBox="0 0 36 44" width="100%" height="100%" aria-hidden="true" focusable="false">`,
+    `<path d="M18 1.5C9.4 1.5 2.5 8.2 2.5 16.5c0 9.8 11.7 21.7 15 25.1.3.3.7.3 1 0 3.3-3.4 15-15.3 15-25.1C33.5 8.2 26.6 1.5 18 1.5Z" fill="${color}" stroke="#fbf9f4" stroke-width="1.8" />`,
+    halo,
+    `<circle cx="18" cy="16.5" r="4.4" fill="#fbf9f4" />`,
     `</svg>`,
   ].join('')
 }
@@ -20,8 +21,8 @@ export function createPlaceIcon(
   selected = false,
 ): L.DivIcon {
   const color = getCategory(category).color
-  const height = selected ? 42 : 34
-  const width = Math.round((height * 34) / 42)
+  const height = selected ? 44 : 36
+  const width = Math.round((height * 36) / 44)
 
   return L.divIcon({
     className: 'place-pin-wrapper',
@@ -31,7 +32,7 @@ export function createPlaceIcon(
   })
 }
 
-/** Point bleu représentant la position de l'utilisateur. */
+/** Point terre cuite représentant la position de l'utilisateur. */
 export function createUserIcon(): L.DivIcon {
   return L.divIcon({
     className: 'user-location-wrapper',

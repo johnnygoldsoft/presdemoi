@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { AlertCircle, CheckCircle2 } from 'lucide-react'
 
 export interface ToastData {
   id: number
@@ -23,41 +24,28 @@ export function Toast({ toast, onClose }: ToastProps) {
     <div
       role="status"
       aria-live="polite"
-      className="pointer-events-none fixed bottom-24 left-1/2 z-[1200] w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 lg:bottom-6"
+      className="motion-toast pointer-events-none fixed bottom-24 left-1/2 z-[1200] w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 lg:bottom-6"
     >
       <div
         className={[
-          'flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium text-white shadow-lg',
-          toast.tone === 'error' ? 'bg-red-700' : 'bg-ink',
+          'flex items-center gap-2.5 rounded-lg border px-4 py-3 text-sm font-semibold text-paper-50 shadow-[0_10px_28px_rgb(22_37_29/0.22)]',
+          toast.tone === 'error'
+            ? 'border-clay-700 bg-clay-700'
+            : 'border-ink bg-ink',
         ].join(' ')}
       >
         {toast.tone === 'success' ? (
-          <svg
-            className="h-4 w-4 shrink-0"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+          <CheckCircle2
+            className="h-4 w-4 shrink-0 text-clay-300"
+            strokeWidth={1.9}
             aria-hidden="true"
-          >
-            <path d="M20 6 9 17l-5-5" />
-          </svg>
+          />
         ) : (
-          <svg
-            className="h-4 w-4 shrink-0"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+          <AlertCircle
+            className="h-4 w-4 shrink-0 text-clay-200"
+            strokeWidth={1.9}
             aria-hidden="true"
-          >
-            <circle cx="12" cy="12" r="9" />
-            <path d="M12 8v5M12 16.5v.01" />
-          </svg>
+          />
         )}
         <span>{toast.message}</span>
       </div>

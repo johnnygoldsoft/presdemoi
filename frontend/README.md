@@ -2,7 +2,7 @@
 
 Portail web de l'**Annuaire & Carte de Services Locaux** : carte interactive Leaflet, recherche de services essentiels autour de **Lomé** et **Sotouboua** via les APIs ouvertes OpenStreetMap (Overpass + Nominatim), interface bilingue **français (défaut) / anglais**, PWA installable et consultable hors-ligne.
 
-Stack : **React 19**, **TypeScript 7**, **Vite 8**, **Tailwind CSS 4**, **Leaflet 1.9** + **React-Leaflet 5** + `leaflet.markercluster`, **vite-plugin-pwa**, **Vitest 5** + **Testing Library**, **Playwright**.
+Stack : **React 19**, **TypeScript 7**, **Vite 8**, **Tailwind CSS 4**, **Leaflet 1.9** + **React-Leaflet 5** + `leaflet.markercluster`, **lucide-react**, **Newsreader** + **Manrope** (`@fontsource-variable`), **vite-plugin-pwa**, **Vitest 5** + **Testing Library**, **Playwright**.
 
 ## Aperçu
 
@@ -13,6 +13,14 @@ Stack : **React 19**, **TypeScript 7**, **Vite 8**, **Tailwind CSS 4**, **Leafle
 | ![Fiche lieu sur mobile](../docs/captures/mobile-detail.png) | ![Carte et panneau mobile](../docs/captures/mobile-map.png) |
 
 > Captures réalisées sur l'application avec des données de démonstration et de vraies tuiles OpenStreetMap.
+
+## Direction visuelle
+
+Refonte « éditorial suisse » : papier ivoire chaud, encre vert forêt, accent terre cuite et aplats sans dégradé ni néon. Filets fins, numérotation des sections (01 catégories, 02 résultats, fiche lieu), tuiles de filtres à cases cochées, résultats en lignes et bloc coordonnées contrasté. Les polices **Newsreader** (titres, serif) et **Manrope** (texte, sans) sont auto-hébergées via `@fontsource-variable` pour rester disponibles hors-ligne ; les icônes proviennent de **Lucide** (`lucide-react`).
+
+- **Palette** : `paper-50/100/200`, `ink` `#16251d`, `muted` `#5f6b62`, `brand-600` `#1d5a44`, `clay-600` `#874026` (tokens Tailwind `@theme` dans `src/index.css`). Thème PWA et `theme-color` : `#124636`.
+- **Catégories** (couleurs désaturées, lisibles sur papier) : Santé `#a33b33`, Banques & transfert `#8a641e`, Carburant `#365a73`, Alimentation `#45663b`.
+- **Animations** : 200–300 ms (`motion-rise`, `motion-fade`, `motion-toast`, `motion-pop`, `sheet-in`, `pin-in`, point utilisateur pulsé) ; toutes neutralisées sous `prefers-reduced-motion: reduce`, y compris les vols `flyTo` / `panTo` de Leaflet.
 
 ## Fonctionnalités
 
@@ -28,7 +36,7 @@ Stack : **React 19**, **TypeScript 7**, **Vite 8**, **Tailwind CSS 4**, **Leafle
 - **Bilingue FR / EN** : français par défaut, sélecteur dans l'en-tête, préférence mémorisée dans `localStorage` (`presdemoi.lang`), `<html lang>` synchronisé. Les noms de lieux OSM restent dans leur langue d'origine.
 - **États & accessibilité** : chargement, vide, aucune catégorie, erreur avec « Réessayer », toasts, bannière hors-ligne, lien d'évitement, labels ARIA, focus visibles, `aria-pressed` sur les filtres.
 - **PWA** : manifest, icônes, Service Worker généré par Workbox, cache limité des tuiles OSM, coquille applicative disponible hors-ligne.
-- **Responsive** : barre latérale de 420 px sur ordinateur, bottom sheet repliable sur mobile.
+- **Responsive** : barre latérale de 440 px sur ordinateur, bottom sheet repliable sur mobile ; la fiche s'ouvre en tête du panneau (défilement automatique à la sélection, retour à la liste au retour).
 
 ## Démarrage
 
@@ -60,7 +68,7 @@ frontend/
   public/                      # favicon, icônes PWA 192/512/maskable/apple
   src/
     App.tsx                    # En-tête + explorateur dans I18nProvider
-    components/                # AppHeader, BrandMark, LanguageSwitcher, Toast
+    components/                # AppHeader, BrandMark, LanguageSwitcher, Toast, CategoryIcon (Lucide)
     features/
       explorer/MapExplorerPage.tsx  # État, orchestration des recherches, panneau / carte
       map/MapView.tsx               # Carte React-Leaflet, clustering, marqueurs
@@ -88,7 +96,7 @@ frontend/
       errors.ts                # OsmApiError typée
     types/place.ts             # Place, PlaceWithDistance, GeocodeResult
     test/setup.ts              # jest-dom + cleanup
-    index.css                  # Tailwind CSS 4 (@theme) + styles Leaflet / marqueurs
+    index.css                  # Tailwind CSS 4 (@theme, polices auto-hébergées) + animations + styles Leaflet / marqueurs
   playwright.config.ts
   vite.config.ts               # React, Tailwind, PWA/Workbox, Vitest
   vercel.json                  # Config de déploiement Vercel
@@ -117,7 +125,7 @@ Catégories et tags OSM interrogés :
 
 - `vite-plugin-pwa` (`registerType: 'autoUpdate'`) génère `sw.js` + Workbox au build ; la coquille (HTML/JS/CSS/icônes) est pré-cachée.
 - Les tuiles OSM consultées sont mises en cache (CacheFirst) et les résultats Overpass/Nominatim restent dans `localStorage`.
-- Un badge « En ligne / Hors ligne » et un message d'information s'affichent lorsque `navigator.onLine` passe à faux ; un bouton « Réessayer » permet de relancer la dernière recherche.
+- Un indicateur « En ligne / Hors ligne » et un message d'information s'affichent lorsque `navigator.onLine` passe à faux ; un bouton « Réessayer » permet de relancer la dernière recherche.
 - En développement, la recherche initiale est différée d'une microtâche afin d'éviter un double appel Overpass sous React `StrictMode`.
 
 ## Tests et qualité

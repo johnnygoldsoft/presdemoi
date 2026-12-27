@@ -16,7 +16,7 @@ describe('catégories', () => {
   })
 
   it('retrouve une catégorie par identifiant', () => {
-    expect(getCategory('health').color).toBe('#d21034')
+    expect(getCategory('health').color).toBe('#a33b33')
     expect(() => getCategory('wifi' as never)).toThrow()
   })
 })

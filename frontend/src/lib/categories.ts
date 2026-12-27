@@ -6,7 +6,7 @@ export type CategoryId = (typeof CATEGORY_IDS)[number]
 
 export interface CategoryDefinition {
   id: CategoryId
-  /** Couleur d'accent (marqueur, icône, pastille). */
+  /** Couleur d'accent (marqueur, icône, liseré de catégorie). */
   color: string
   labelKey: MessageKey
   descriptionKey: MessageKey
@@ -21,28 +21,28 @@ export interface CategoryDefinition {
 export const CATEGORIES: readonly CategoryDefinition[] = [
   {
     id: 'health',
-    color: '#d21034',
+    color: '#a33b33',
     labelKey: 'categories.health',
     descriptionKey: 'categories.health.description',
     osmFilters: ['amenity=pharmacy', 'amenity=hospital', 'amenity=clinic'],
   },
   {
     id: 'banks',
-    color: '#b7791f',
+    color: '#8a641e',
     labelKey: 'categories.banks',
     descriptionKey: 'categories.banks.description',
     osmFilters: ['amenity=bank', 'amenity=atm', 'shop=mobile_money'],
   },
   {
     id: 'fuel',
-    color: '#2563eb',
+    color: '#365a73',
     labelKey: 'categories.fuel',
     descriptionKey: 'categories.fuel.description',
     osmFilters: ['amenity=fuel'],
   },
   {
     id: 'food',
-    color: '#0f8a5f',
+    color: '#45663b',
     labelKey: 'categories.food',
     descriptionKey: 'categories.food.description',
     osmFilters: ['shop=supermarket', 'shop=convenience', 'shop=grocery'],

@@ -2,26 +2,38 @@ interface BrandMarkProps {
   className?: string
 }
 
+/**
+ * Sceau Presdemoi : carré encre forêt, épingle de carte ivoire et point terre cuite.
+ * Aucun dégradé, uniquement des aplats et des filets.
+ */
 export function BrandMark({ className = 'h-10 w-10' }: BrandMarkProps) {
   return (
     <svg
-      viewBox="0 0 64 64"
+      viewBox="0 0 48 48"
       className={className}
       aria-hidden="true"
       focusable="false"
     >
-      <defs>
-        <linearGradient id="brand-mark-gradient" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#006a4e" />
-          <stop offset="1" stopColor="#0d9468" />
-        </linearGradient>
-      </defs>
-      <rect width="64" height="64" rx="15" fill="url(#brand-mark-gradient)" />
-      <path
-        d="M32 12c-8.8 0-16 7-16 15.7C16 39.5 32 52 32 52s16-12.5 16-24.3C48 19 40.8 12 32 12Z"
-        fill="#ffffff"
+      <rect width="48" height="48" rx="10" fill="#124636" />
+      <rect
+        x="4.25"
+        y="4.25"
+        width="39.5"
+        height="39.5"
+        rx="7"
+        fill="none"
+        stroke="#fbf9f4"
+        strokeOpacity="0.28"
+        strokeWidth="0.9"
       />
-      <circle cx="32" cy="27.5" r="6.2" fill="#ffce00" />
+      <path
+        d="M24 10.5c-6.35 0-11.5 5-11.5 11.25C12.5 30 24 38 24 38s11.5-8 11.5-16.25C35.5 15.5 30.35 10.5 24 10.5Z"
+        fill="none"
+        stroke="#fbf9f4"
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
+      <circle cx="24" cy="21.75" r="3.6" fill="#b96843" />
     </svg>
   )
 }

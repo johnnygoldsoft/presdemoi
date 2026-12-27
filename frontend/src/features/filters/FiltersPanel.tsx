@@ -1,3 +1,14 @@
+import {
+  AlertTriangle,
+  Check,
+  ChevronDown,
+  Info,
+  LoaderCircle,
+  LocateFixed,
+  MapPin,
+  Search,
+} from 'lucide-react'
+import { CategoryIcon } from '../../components/CategoryIcon'
 import { useI18n, type MessageKey } from '../../i18n'
 import { CATEGORIES, type CategoryId } from '../../lib/categories'
 import { RADIUS_OPTIONS, type RadiusKm } from '../../lib/search'
@@ -33,20 +44,30 @@ export function FiltersPanel({
   loading,
 }: FiltersPanelProps) {
   const { t } = useI18n()
+  const areaMovedActive = areaMoved && !loading
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       <div>
-        <h2
-          id="filters-categories-label"
-          className="text-xs font-semibold uppercase tracking-[0.14em] text-muted"
-        >
-          {t('filters.categories')}
-        </h2>
+        <div className="flex items-baseline gap-2">
+          <span
+            className="font-serif text-sm italic leading-none text-clay-600"
+            aria-hidden="true"
+          >
+            01
+          </span>
+          <h2
+            id="filters-categories-label"
+            className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted"
+          >
+            {t('filters.categories')}
+          </h2>
+        </div>
+
         <div
           role="group"
           aria-labelledby="filters-categories-label"
-          className="mt-2 flex flex-wrap gap-2"
+          className="mt-2.5 grid grid-cols-2 gap-2"
         >
           {CATEGORIES.map((category) => {
             const active = selectedCategories.has(category.id)
@@ -58,22 +79,40 @@ export function FiltersPanel({
                 title={t(category.descriptionKey)}
                 onClick={() => onToggleCategory(category.id)}
                 className={[
-                  'inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors',
+                  'group flex min-h-12 cursor-pointer items-center gap-2.5 rounded-lg border px-2.5 py-2 text-left text-xs font-semibold transition-all duration-200 active:scale-[0.985]',
                   active
-                    ? 'border-transparent text-white shadow-sm'
-                    : 'border-slate-200 bg-white text-muted hover:border-brand-200 hover:text-ink',
+                    ? 'border-brand-700 bg-brand-50 text-ink'
+                    : 'border-line bg-paper-50 text-muted hover:border-brand-300 hover:bg-brand-50/50 hover:text-ink',
                 ].join(' ')}
-                style={active ? { backgroundColor: category.color } : undefined}
+                style={
+                  active
+                    ? { boxShadow: `inset 3px 0 0 ${category.color}` }
+                    : undefined
+                }
               >
                 <span
                   className={[
-                    'h-2 w-2 rounded-full',
-                    active ? 'bg-white/90' : '',
+                    'flex h-7 w-7 shrink-0 items-center justify-center rounded-md transition-colors duration-200',
+                    active ? 'text-paper-50' : 'bg-paper-200',
                   ].join(' ')}
-                  style={active ? undefined : { backgroundColor: category.color }}
-                  aria-hidden="true"
-                />
-                {t(category.labelKey)}
+                  style={
+                    active
+                      ? { backgroundColor: category.color }
+                      : { color: category.color }
+                  }
+                >
+                  <CategoryIcon category={category.id} className="h-4 w-4" />
+                </span>
+                <span className="min-w-0 flex-1 leading-tight">
+                  {t(category.labelKey)}
+                </span>
+                {active && (
+                  <Check
+                    className="motion-pop h-3.5 w-3.5 shrink-0 text-brand-700"
+                    strokeWidth={2.25}
+                    aria-hidden="true"
+                  />
+                )}
               </button>
             )
           })}
@@ -84,14 +123,14 @@ export function FiltersPanel({
         <div>
           <span
             id="filters-radius-label"
-            className="block text-xs font-semibold uppercase tracking-[0.14em] text-muted"
+            className="block text-[10px] font-bold uppercase tracking-[0.18em] text-muted"
           >
             {t('filters.radius')}
           </span>
           <div
             role="group"
             aria-labelledby="filters-radius-label"
-            className="mt-2 inline-flex w-full rounded-xl border border-slate-200 bg-slate-50 p-1"
+            className="mt-2 grid h-11 grid-cols-3 rounded-lg border border-line bg-paper-100 p-0.5"
           >
             {RADIUS_OPTIONS.map((km) => {
               const active = radiusKm === km
@@ -102,10 +141,10 @@ export function FiltersPanel({
                   aria-pressed={active}
                   onClick={() => onRadiusChange(km)}
                   className={[
-                    'flex-1 rounded-lg px-2 py-1.5 text-xs font-semibold transition-colors',
+                    'cursor-pointer rounded-[5px] px-1 text-[11px] font-semibold transition-all duration-200 active:scale-[0.97]',
                     active
-                      ? 'bg-white text-brand-800 shadow-sm'
-                      : 'text-muted hover:text-ink',
+                      ? 'bg-brand-700 text-paper-50 shadow-[0_1px_2px_rgb(22_37_29/0.18)]'
+                      : 'text-muted hover:bg-paper-50 hover:text-ink',
                   ].join(' ')}
                 >
                   {t('filters.radiusValue', { km })}
@@ -118,60 +157,72 @@ export function FiltersPanel({
         <div>
           <label
             htmlFor="zone-select"
-            className="block text-xs font-semibold uppercase tracking-[0.14em] text-muted"
+            className="block text-[10px] font-bold uppercase tracking-[0.18em] text-muted"
           >
             {t('filters.city')}
           </label>
-          <select
-            id="zone-select"
-            value={zoneId}
-            onChange={(event) => onZoneChange(event.target.value as ZoneId)}
-            className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-ink shadow-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200"
-          >
-            {ZONES.map((zone) => (
-              <option key={zone.id} value={zone.id}>
-                {t(zone.labelKey)}
-              </option>
-            ))}
-          </select>
+          <div className="relative mt-2">
+            <MapPin
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-brand-700"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
+            <select
+              id="zone-select"
+              value={zoneId}
+              onChange={(event) => onZoneChange(event.target.value as ZoneId)}
+              className="h-11 w-full cursor-pointer appearance-none rounded-lg border border-line bg-paper-50 pl-9 pr-8 text-sm font-semibold text-ink transition-colors duration-200 hover:border-brand-300 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/20"
+            >
+              {ZONES.map((zone) => (
+                <option key={zone.id} value={zone.id}>
+                  {t(zone.labelKey)}
+                </option>
+              ))}
+            </select>
+            <ChevronDown
+              className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
+          </div>
         </div>
       </div>
 
-      <div className="space-y-2">
+      <div className="space-y-2.5">
         <button
           type="button"
           onClick={onSearchArea}
           disabled={loading}
           className={[
-            'inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-800 disabled:cursor-not-allowed disabled:opacity-70',
-            areaMoved && !loading ? 'ring-2 ring-accent-500 ring-offset-2' : '',
+            'inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold text-paper-50 transition-all duration-200 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60',
+            areaMovedActive
+              ? 'bg-clay-600 hover:bg-clay-700'
+              : 'bg-brand-700 hover:bg-brand-800',
           ].join(' ')}
         >
           {loading ? (
-            <span
-              className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white"
+            <LoaderCircle
+              className="h-4 w-4 animate-spin"
+              strokeWidth={1.9}
               aria-hidden="true"
             />
           ) : (
-            <svg
+            <Search
               className="h-4 w-4"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
+              strokeWidth={1.9}
               aria-hidden="true"
-            >
-              <circle cx="11" cy="11" r="7" />
-              <path d="m20 20-3.5-3.5" />
-            </svg>
+            />
           )}
           {loading ? t('filters.searching') : t('filters.searchArea')}
         </button>
 
-        {areaMoved && !loading && (
-          <p className="rounded-lg bg-amber-50 px-3 py-2 text-[11px] leading-snug text-amber-900">
+        {areaMovedActive && (
+          <p className="motion-rise flex items-start gap-2 border-l-2 border-clay-500 bg-clay-50 px-3 py-2 text-[11px] leading-relaxed text-clay-700">
+            <Info
+              className="mt-0.5 h-3.5 w-3.5 shrink-0"
+              strokeWidth={1.8}
+              aria-hidden="true"
+            />
             {t('filters.areaMoved')}
           </p>
         )}
@@ -180,28 +231,20 @@ export function FiltersPanel({
           type="button"
           onClick={onLocate}
           disabled={locating}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-brand-200 bg-white px-4 py-2.5 text-sm font-semibold text-brand-800 shadow-sm transition-colors hover:bg-brand-50 disabled:cursor-not-allowed disabled:opacity-70"
+          className="inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-line bg-paper-50 px-4 text-sm font-semibold text-ink transition-all duration-200 hover:border-brand-400 hover:bg-brand-50 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {locating ? (
-            <span
-              className="h-4 w-4 animate-spin rounded-full border-2 border-brand-200 border-t-brand-700"
+            <LoaderCircle
+              className="h-4 w-4 animate-spin text-brand-700"
+              strokeWidth={1.9}
               aria-hidden="true"
             />
           ) : (
-            <svg
-              className="h-4 w-4"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
+            <LocateFixed
+              className="h-4 w-4 text-brand-700"
+              strokeWidth={1.9}
               aria-hidden="true"
-            >
-              <circle cx="12" cy="12" r="3" />
-              <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
-              <circle cx="12" cy="12" r="7" />
-            </svg>
+            />
           )}
           {locating ? t('geo.locating') : t('geo.locate')}
         </button>
@@ -209,8 +252,13 @@ export function FiltersPanel({
         {geoMessageKey && (
           <p
             role="status"
-            className="rounded-lg bg-amber-50 px-3 py-2 text-[11px] leading-snug text-amber-900"
+            className="motion-fade flex items-start gap-2 border-l-2 border-clay-500 bg-clay-50 px-3 py-2 text-[11px] leading-relaxed text-clay-700"
           >
+            <AlertTriangle
+              className="mt-0.5 h-3.5 w-3.5 shrink-0"
+              strokeWidth={1.8}
+              aria-hidden="true"
+            />
             {t(geoMessageKey)}
           </p>
         )}

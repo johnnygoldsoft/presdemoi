@@ -16,6 +16,14 @@ import { createPlaceIcon, createUserIcon } from './markerIcons'
 
 export const OSM_TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
 
+function prefersReducedMotion(): boolean {
+  return (
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  )
+}
+
 export interface MapTarget extends LatLon {
   zoom: number
   /** Incrémenté à chaque demande explicite de recentrage. */
@@ -39,7 +47,12 @@ function MapViewController({ target }: { target: MapTarget }) {
   useEffect(() => {
     if (tokenRef.current === target.token) return
     tokenRef.current = target.token
-    map.flyTo([target.latitude, target.longitude], target.zoom, {
+    const destination: [number, number] = [target.latitude, target.longitude]
+    if (prefersReducedMotion()) {
+      map.setView(destination, target.zoom, { animate: false })
+      return
+    }
+    map.flyTo(destination, target.zoom, {
       duration: 0.7,
     })
   }, [map, target])
@@ -163,7 +176,10 @@ function PlacesLayer({
     group.zoomToShowLayer(marker, () => {
       const position = marker.getLatLng()
       if (!map.getBounds().contains(position)) {
-        map.panTo(position, { animate: true, duration: 0.4 })
+        map.panTo(position, {
+          animate: !prefersReducedMotion(),
+          duration: 0.4,
+        })
       }
     })
   }, [selectedPlaceId, placesById, map])

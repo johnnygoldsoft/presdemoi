@@ -16,7 +16,7 @@ export function LanguageSwitcher() {
     <div
       role="group"
       aria-label={t('header.language')}
-      className="inline-flex items-center rounded-full border border-brand-200 bg-white p-1 shadow-sm"
+      className="inline-flex items-center rounded-lg border border-line bg-paper-100 p-0.5"
     >
       {OPTIONS.map((option) => {
         const isActive = language === option.code
@@ -30,14 +30,16 @@ export function LanguageSwitcher() {
             aria-pressed={isActive}
             onClick={() => setLanguage(option.code)}
             className={[
-              'cursor-pointer rounded-full px-3 py-1.5 text-sm font-semibold transition-colors',
+              'inline-flex h-10 min-w-10 cursor-pointer items-center justify-center rounded-[5px] px-3 text-xs font-bold transition-all duration-200 active:scale-[0.97]',
               isActive
-                ? 'bg-brand-700 text-white shadow-sm'
-                : 'text-muted hover:bg-brand-50 hover:text-ink',
+                ? 'bg-ink text-paper-50'
+                : 'text-muted hover:bg-paper-50 hover:text-ink',
             ].join(' ')}
           >
             <span className="sm:hidden">{option.short}</span>
-            <span className="hidden sm:inline">{t(option.labelKey)}</span>
+            <span className="hidden tracking-[0.02em] sm:inline">
+              {t(option.labelKey)}
+            </span>
           </button>
         )
       })}

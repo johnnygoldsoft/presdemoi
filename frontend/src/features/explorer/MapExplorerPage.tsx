@@ -1,4 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import {
+  ChevronUp,
+  Compass,
+  Database,
+  LocateFixed,
+  LoaderCircle,
+  WifiOff,
+} from 'lucide-react'
 import { Toast, type ToastData } from '../../components/Toast'
 import { useOnlineStatus } from '../../hooks/useOnlineStatus'
 import { useI18n, type MessageKey } from '../../i18n'
@@ -81,6 +89,9 @@ export function MapExplorerPage() {
   const [panelOpen, setPanelOpen] = useState(false)
   const [toast, setToast] = useState<ToastData | null>(null)
   const toastCounter = useRef(0)
+  const panelContentRef = useRef<HTMLDivElement | null>(null)
+  const resultsRef = useRef<HTMLDivElement | null>(null)
+  const previousSelectionRef = useRef<string | null>(null)
 
   const showToast = useCallback(
     (message: string, tone: ToastData['tone']) => {
@@ -339,42 +350,65 @@ export function MapExplorerPage() {
     haversineKm(mapCenter, searchedCenter ?? INITIAL_CENTER) >
       AREA_MOVED_THRESHOLD_KM
 
+  // Rend la fiche (ou la liste au retour) visible en tête du panneau, surtout
+  // sur mobile où les filtres occupent presque toute la hauteur du feuillet.
+  useEffect(() => {
+    const content = panelContentRef.current
+    const results = resultsRef.current
+    const selectionChanged = previousSelectionRef.current !== selectedPlaceId
+    previousSelectionRef.current = selectedPlaceId
+    if (!content || !results) return
+    if (!selectionChanged && !(panelOpen && selectedPlaceId !== null)) return
+    if (content.offsetParent === null) return
+    const delta =
+      results.getBoundingClientRect().top - content.getBoundingClientRect().top
+    content.scrollTop = Math.max(0, content.scrollTop + delta)
+  }, [selectedPlaceId, panelOpen])
+
+  const zoneName = t(getZone(zoneId).labelKey)
+  const radiusLabel = t('filters.radiusValue', { km: radiusKm })
+
   return (
     <main
       id="contenu"
-      className="relative flex min-h-0 flex-1 overflow-hidden bg-surface"
+      className="relative flex min-h-0 flex-1 overflow-hidden bg-paper-100"
     >
       <aside
         aria-label={t('panel.contentLabel')}
-        className="absolute inset-x-0 bottom-0 z-[1000] flex max-h-[78dvh] flex-col rounded-t-2xl border-t border-slate-200 bg-white shadow-[0_-8px_30px_rgb(0_0_0/0.16)] lg:static lg:z-auto lg:order-first lg:h-full lg:max-h-none lg:w-[420px] lg:shrink-0 lg:rounded-none lg:border-r lg:border-t-0 lg:shadow-none"
+        className="motion-fade absolute inset-x-0 bottom-0 z-[1000] flex max-h-[82dvh] flex-col overflow-hidden rounded-t-2xl border-t border-line bg-paper-50 shadow-[0_-12px_40px_rgb(22_37_29/0.18)] lg:static lg:z-auto lg:order-first lg:h-full lg:max-h-none lg:w-[440px] lg:shrink-0 lg:rounded-none lg:border-r lg:border-t-0 lg:shadow-none"
       >
-        <div className="flex items-center justify-between gap-3 border-b border-slate-200 px-4 py-3">
-          <div className="min-w-0">
-            <p className="truncate text-sm font-bold text-ink">
-              {t('panel.title')}
-            </p>
-            <p className="truncate text-xs text-muted">
-              {t('panel.subtitle')}
-            </p>
+        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-line px-4 py-3.5 sm:px-5">
+          <div className="flex min-w-0 items-center gap-3">
+            <span
+              className="hidden h-9 w-0.5 shrink-0 bg-clay-500 sm:block"
+              aria-hidden="true"
+            />
+            <div className="min-w-0">
+              <h1 className="truncate font-serif text-[22px] font-semibold leading-tight tracking-[-0.015em] text-ink">
+                {t('panel.title')}
+              </h1>
+              <p className="mt-0.5 truncate text-[11px] text-muted">
+                {t('panel.subtitle')}
+              </p>
+            </div>
           </div>
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2.5">
             <span
               className={[
-                'inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-semibold',
-                online
-                  ? 'bg-brand-50 text-brand-800'
-                  : 'bg-amber-100 text-amber-900',
+                'inline-flex items-center gap-1.5 text-[11px] font-semibold',
+                online ? 'text-brand-700' : 'text-clay-700',
               ].join(' ')}
             >
               <span
                 className={[
                   'h-1.5 w-1.5 rounded-full',
-                  online ? 'bg-brand-600' : 'bg-amber-600',
+                  online ? 'bg-brand-600' : 'bg-clay-500',
                 ].join(' ')}
                 aria-hidden="true"
               />
               {online ? t('status.online') : t('status.offline')}
             </span>
+            <span className="h-5 w-px bg-line" aria-hidden="true" />
             <button
               type="button"
               aria-expanded={panelOpen}
@@ -383,44 +417,43 @@ export function MapExplorerPage() {
                 panelOpen ? t('panel.hideContent') : t('panel.showContent')
               }
               onClick={() => setPanelOpen((value) => !value)}
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-ink transition-colors hover:bg-slate-50 lg:hidden"
+              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-line bg-paper-50 text-ink transition-colors duration-200 hover:border-brand-300 hover:bg-brand-50 active:scale-95 lg:hidden"
             >
-              <svg
+              <ChevronUp
                 className={[
-                  'h-4 w-4 transition-transform',
+                  'h-4 w-4 transition-transform duration-300',
                   panelOpen ? 'rotate-180' : '',
                 ].join(' ')}
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
+                strokeWidth={1.9}
                 aria-hidden="true"
-              >
-                <path d="m6 15 6-6 6 6" />
-              </svg>
+              />
             </button>
           </div>
         </div>
 
         <div
           id="explorer-panel-content"
+          ref={panelContentRef}
           className={[
-            panelOpen ? 'flex' : 'hidden',
+            panelOpen ? 'explorer-panel-content is-open flex' : 'hidden',
             'min-h-0 flex-1 flex-col overflow-y-auto lg:flex',
           ].join(' ')}
         >
           {!online && (
             <p
               role="status"
-              className="border-b border-amber-200 bg-amber-50 px-4 py-2 text-xs leading-snug text-amber-900"
+              className="motion-fade flex items-start gap-2.5 border-b border-clay-200 bg-clay-50 px-4 py-3 text-xs leading-relaxed text-clay-700 sm:px-5"
             >
-              {t('status.offlineNotice')}
+              <WifiOff
+                className="mt-0.5 h-4 w-4 shrink-0"
+                strokeWidth={1.8}
+                aria-hidden="true"
+              />
+              <span>{t('status.offlineNotice')}</span>
             </p>
           )}
 
-          <div className="space-y-4 border-b border-slate-200 p-4">
+          <div className="space-y-5 border-b border-line px-4 py-5 sm:px-5">
             <PlaceSearch
               query={searchQuery}
               status={searchStatus}
@@ -447,7 +480,7 @@ export function MapExplorerPage() {
             />
           </div>
 
-          <div className="flex-1 p-4">
+          <div ref={resultsRef} className="flex-1 px-4 py-5 sm:px-5">
             {selectedPlace ? (
               <PlaceDetails
                 place={selectedPlace}
@@ -471,7 +504,12 @@ export function MapExplorerPage() {
             )}
           </div>
 
-          <p className="border-t border-slate-100 px-4 py-3 text-[11px] text-muted">
+          <p className="flex items-center gap-2 border-t border-line px-4 py-3 text-[11px] text-muted sm:px-5">
+            <Database
+              className="h-3.5 w-3.5 shrink-0 text-clay-600"
+              strokeWidth={1.8}
+              aria-hidden="true"
+            />
             {t('footer.sources')}
           </p>
         </div>
@@ -494,12 +532,29 @@ export function MapExplorerPage() {
           />
         </div>
 
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-3 top-[92px] z-[800] hidden items-center gap-2 rounded-md border border-line bg-paper-50/95 px-3 py-2 shadow-[0_2px_8px_rgb(22_37_29/0.08)] sm:flex"
+        >
+          <Compass
+            className="h-3.5 w-3.5 text-clay-600"
+            strokeWidth={1.75}
+          />
+          <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-ink">
+            {zoneName}
+          </span>
+          <span className="h-3 w-px bg-line" />
+          <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
+            {radiusLabel}
+          </span>
+        </div>
+
         <div className="pointer-events-none absolute right-3 top-3 z-[800] flex flex-col items-end gap-2">
           <a
             href="https://www.openstreetmap.org/copyright"
             target="_blank"
             rel="noreferrer"
-            className="pointer-events-auto rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-medium text-slate-700 shadow-sm transition-colors hover:text-brand-700"
+            className="pointer-events-auto rounded-md border border-line/80 bg-paper-50/95 px-2.5 py-1.5 text-[10px] font-medium text-muted shadow-[0_1px_4px_rgb(22_37_29/0.08)] transition-colors duration-200 hover:text-brand-800"
           >
             {t('map.attribution')}
           </a>
@@ -509,28 +564,20 @@ export function MapExplorerPage() {
             disabled={geoLocating}
             aria-label={t('map.locateLabel')}
             title={t('map.locateLabel')}
-            className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full bg-white text-brand-800 shadow-md transition-colors hover:bg-brand-50 disabled:cursor-not-allowed disabled:opacity-70"
+            className="pointer-events-auto flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg border border-line bg-paper-50 text-ink shadow-[0_2px_8px_rgb(22_37_29/0.12)] transition-all duration-200 hover:border-brand-300 hover:bg-brand-50 active:scale-95 disabled:cursor-wait disabled:opacity-60"
           >
             {geoLocating ? (
-              <span
-                className="h-4 w-4 animate-spin rounded-full border-2 border-brand-200 border-t-brand-700"
+              <LoaderCircle
+                className="h-5 w-5 animate-spin text-brand-700"
+                strokeWidth={1.8}
                 aria-hidden="true"
               />
             ) : (
-              <svg
+              <LocateFixed
                 className="h-5 w-5"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
+                strokeWidth={1.75}
                 aria-hidden="true"
-              >
-                <circle cx="12" cy="12" r="3" />
-                <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
-                <circle cx="12" cy="12" r="7" />
-              </svg>
+              />
             )}
           </button>
         </div>

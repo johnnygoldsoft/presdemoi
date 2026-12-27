@@ -1,4 +1,13 @@
 import { useCallback } from 'react'
+import {
+  AlertTriangle,
+  Database,
+  Info,
+  ListFilter,
+  LoaderCircle,
+  MapPinOff,
+  RotateCcw,
+} from 'lucide-react'
 import { useI18n } from '../../i18n'
 import type { OsmApiError } from '../../services/errors'
 import type { PlaceWithDistance } from '../../types/place'
@@ -59,97 +68,150 @@ export function PlaceList({
 
   return (
     <section aria-label={t('results.title')}>
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <h2 className="text-base font-bold text-ink">{t('results.title')}</h2>
+      <div className="flex flex-wrap items-end justify-between gap-x-3 gap-y-1.5">
+        <div className="flex items-baseline gap-2">
+          <span
+            className="font-serif text-sm italic leading-none text-clay-600"
+            aria-hidden="true"
+          >
+            02
+          </span>
+          <h2 className="font-serif text-[22px] font-semibold leading-none tracking-[-0.015em] text-ink">
+            {t('results.title')}
+          </h2>
           {status === 'success' && hasCategories && (
-            <span className="rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-semibold text-brand-800">
+            <span className="ml-1 text-xs font-semibold text-muted">
               {countLabel}
             </span>
           )}
-          {fromCache && status === 'success' && (
-            <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600">
-              {t('results.fromCache')}
-            </span>
-          )}
         </div>
+        {fromCache && status === 'success' && (
+          <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-muted">
+            <Database
+              className="h-3.5 w-3.5"
+              strokeWidth={1.8}
+              aria-hidden="true"
+            />
+            {t('results.fromCache')}
+          </span>
+        )}
       </div>
 
       {status === 'success' && hasCategories && places.length > 0 && (
-        <p className="mt-1 text-xs text-muted">
+        <p className="mt-1.5 text-xs text-muted">
           {isUserOrigin ? t('results.nearMe') : t('results.fromArea')}
         </p>
       )}
 
       {!hasCategories && (
-        <div className="mt-5 rounded-2xl border border-dashed border-slate-300 bg-slate-50 px-5 py-8 text-center">
-          <p className="text-sm text-muted">{t('results.noCategories')}</p>
+        <div className="motion-rise mt-5 flex items-start gap-3 rounded-lg border border-line bg-paper-50 px-4 py-5">
+          <span
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-paper-200 text-clay-600"
+            aria-hidden="true"
+          >
+            <ListFilter className="h-4 w-4" strokeWidth={1.8} />
+          </span>
+          <p className="pt-1.5 text-sm leading-relaxed text-muted">
+            {t('results.noCategories')}
+          </p>
         </div>
       )}
 
       {hasCategories && status === 'loading' && (
-        <div
-          role="status"
-          className="mt-5 flex flex-col items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-white px-5 py-10 text-center"
-        >
-          <span
-            className="h-7 w-7 animate-spin rounded-full border-[3px] border-brand-200 border-t-brand-700"
-            aria-hidden="true"
-          />
-          <p className="text-sm font-medium text-muted">
+        <div role="status" className="mt-5">
+          <div className="flex items-center gap-2 text-sm font-medium text-muted">
+            <LoaderCircle
+              className="h-4 w-4 animate-spin text-brand-700"
+              strokeWidth={1.9}
+              aria-hidden="true"
+            />
             {t('results.loading')}
-          </p>
+          </div>
+          <div
+            className="mt-4 space-y-2"
+            aria-hidden="true"
+          >
+            {[0, 1, 2].map((item) => (
+              <div
+                key={item}
+                className="motion-pulse flex items-center gap-3 rounded-lg border border-line bg-paper-50 px-3 py-3"
+                style={{ animationDelay: `${item * 140}ms` }}
+              >
+                <span className="h-10 w-10 shrink-0 rounded-lg bg-paper-200" />
+                <span className="min-w-0 flex-1 space-y-2">
+                  <span className="block h-2.5 w-2/3 rounded-sm bg-paper-200" />
+                  <span className="block h-2 w-1/2 rounded-sm bg-paper-200" />
+                </span>
+                <span className="h-2.5 w-10 shrink-0 rounded-sm bg-paper-200" />
+              </div>
+            ))}
+          </div>
         </div>
       )}
 
       {hasCategories && status === 'error' && (
         <div
           role="alert"
-          className="mt-5 rounded-2xl border border-red-200 bg-red-50 px-5 py-6 text-center"
+          className="motion-rise mt-5 rounded-lg border border-clay-200 border-l-2 border-l-clay-600 bg-clay-50 p-4"
         >
-          <p className="text-sm font-semibold text-red-900">
-            {t('results.error')}
-          </p>
-          <p className="mt-1 text-xs text-red-800">{errorMessage(error)}</p>
+          <div className="flex items-start gap-3">
+            <AlertTriangle
+              className="mt-1 h-4 w-4 shrink-0 text-clay-600"
+              strokeWidth={1.8}
+              aria-hidden="true"
+            />
+            <div>
+              <p className="font-serif text-lg font-semibold leading-snug text-clay-700">
+                {t('results.error')}
+              </p>
+              <p className="mt-1 text-xs leading-relaxed text-clay-700/85">
+                {errorMessage(error)}
+              </p>
+            </div>
+          </div>
           <button
             type="button"
             onClick={onRetry}
-            className="mt-4 inline-flex items-center gap-2 rounded-xl bg-red-700 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-red-800"
+            className="mt-4 inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg bg-clay-600 px-4 text-sm font-semibold text-paper-50 transition-all duration-200 hover:bg-clay-700 active:scale-[0.98]"
           >
-            <svg
+            <RotateCcw
               className="h-4 w-4"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
+              strokeWidth={1.9}
               aria-hidden="true"
-            >
-              <path d="M3 12a9 9 0 0 1 15.3-6.4L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.3 6.4L3 16M3 21v-5h5" />
-            </svg>
+            />
             {t('results.retry')}
           </button>
         </div>
       )}
 
       {hasCategories && status === 'success' && places.length === 0 && (
-        <div className="mt-5 rounded-2xl border border-dashed border-slate-300 bg-slate-50 px-5 py-8 text-center">
-          <p className="text-sm font-semibold text-ink">{t('results.empty')}</p>
-          <p className="mt-1 text-xs text-muted">{t('results.emptyHint')}</p>
+        <div className="motion-rise mt-5 rounded-lg border border-line bg-paper-50 px-5 py-7 text-center">
+          <span
+            className="mx-auto flex h-10 w-10 items-center justify-center rounded-lg bg-paper-200 text-muted"
+            aria-hidden="true"
+          >
+            <MapPinOff className="h-[18px] w-[18px]" strokeWidth={1.75} />
+          </span>
+          <p className="mt-3 font-serif text-lg font-semibold leading-snug text-ink">
+            {t('results.empty')}
+          </p>
+          <p className="mt-1 text-xs leading-relaxed text-muted">
+            {t('results.emptyHint')}
+          </p>
         </div>
       )}
 
       {hasCategories && status === 'success' && places.length > 0 && (
         <ul
           aria-label={t('results.listLabel')}
-          className="mt-3 space-y-2"
+          className="mt-4 divide-y divide-line/70 overflow-hidden rounded-lg border border-line bg-paper-50"
         >
-          {places.map((place) => (
+          {places.map((place, index) => (
             <PlaceCard
               key={place.id}
               place={place}
               selected={place.id === selectedPlaceId}
+              index={index}
               onSelect={onSelectPlace}
               onHover={onHoverPlace}
             />
@@ -158,8 +220,13 @@ export function PlaceList({
       )}
 
       {hasCategories && status === 'idle' && (
-        <div className="mt-5 rounded-2xl border border-dashed border-slate-300 bg-slate-50 px-5 py-8 text-center">
-          <p className="text-sm text-muted">{t('filters.areaMoved')}</p>
+        <div className="motion-rise mt-5 flex items-start gap-2.5 rounded-lg border border-line bg-paper-50 px-4 py-4 text-sm leading-relaxed text-muted">
+          <Info
+            className="mt-0.5 h-4 w-4 shrink-0 text-clay-600"
+            strokeWidth={1.8}
+            aria-hidden="true"
+          />
+          <p>{t('filters.areaMoved')}</p>
         </div>
       )}
     </section>
