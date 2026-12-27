@@ -2,7 +2,7 @@
 
 > Journal des actions réalisées et de l'avancement des phases.
 > Dernière mise à jour : 27/12/2026
-> Branche de travail : `feat/web-mvp` (fusionnée dans `main` en fin de lot)
+> Branche de travail : `feat/web-premium-design` (refonte visuelle, à fusionner dans `main` en fin de lot)
 > Plan de référence : [`PLAN_WEB_REACT.md`](./PLAN_WEB_REACT.md)
 
 ---
@@ -57,19 +57,23 @@ Légende : ✅ Terminé · 🔄 En cours · ⏳ À faire (prochaine étape) · �
 | 27/12/2026 | Phase 7 | Documentation complète : README racine et README frontend (fonctionnalités, structure, APIs/quotas, cache, tests, déploiement, limites connues) ; captures desktop et mobile dans `docs/captures/` | `README.md`, `frontend/README.md`, `docs/captures/` | ✅ |
 | 27/12/2026 | Phase 7 | Commit de livraison des phases 2 à 7 sur `feat/web-mvp` | `81882d6` | ✅ |
 | 27/12/2026 | Livraison | Journal mis à jour avec le hash de livraison, fusion `feat/web-mvp` → `main` et publication des deux branches | commit de suivi `docs` | ✅ |
+| 27/12/2026 | Refonte | Refonte visuelle premium (skill `ui-ux-pro-max`, direction éditoriale suisse « papier & encre ») : tokens `@theme` (papier ivoire, encre forêt, terre cuite, catégories désaturées), polices auto-hébergées Newsreader + Manrope, icônes `lucide-react`, animations 200–300 ms respectant `prefers-reduced-motion` ; refonte de l'en-tête, du panneau, des filtres, de la recherche, des résultats, de la fiche lieu, des toasts, de `BrandMark` (sans dégradé), des marqueurs et clusters Leaflet | `frontend/src/`, `frontend/package.json`, `329b875` | ✅ |
+| 27/12/2026 | Refonte | Défilement automatique du panneau vers la fiche à la sélection (et retour à la liste) ; libellé « Fiche du lieu » conservé pour l'accessibilité et les tests ; captures desktop/mobile régénérées avec de vraies tuiles OSM | `MapExplorerPage.tsx`, `PlaceDetails.tsx`, `docs/captures/` | ✅ |
+| 27/12/2026 | Qualité | Vérifications refonte : `npm run lint` ✅, `npm run build` ✅ (PWA, 18 entrées pré-cachées), `npm test` ✅ 100 tests / 16 fichiers, `npm run test:e2e` ✅ 4 scénarios ; couleur de catégorie « Santé » du test unitaire alignée sur la nouvelle palette (`#a33b33`) | `frontend/src/lib/data.test.ts` | ✅ |
 
 ---
 
 ## 3. Décisions et points de repère
 
 - **Langue** : français par défaut, anglais disponible via le sélecteur de l'en-tête ; choix mémorisé dans `localStorage` sous la clé `presdemoi.lang`.
-- **Catégories retenues** : Santé (`#d21034`), Banques & transfert (`#b7791f`), Carburant (`#2563eb`), Alimentation (`#0f8a5f`). Catégorie Tech / Wi-Fi retirée du périmètre (ni filtre, ni requête Overpass).
+- **Catégories retenues** : Santé (`#a33b33`), Banques & transfert (`#8a641e`), Carburant (`#365a73`), Alimentation (`#45663b`) — palette désaturée de la refonte. Catégorie Tech / Wi-Fi retirée du périmètre (ni filtre, ni requête Overpass).
+- **Identité visuelle** : direction éditoriale suisse « papier & encre » — papier ivoire `#f4f0e6`/`#fbf9f4`, encre `#16251d`, forêt `#124636`, terre cuite `#a4512f` ; pas de néon, de dégradé, de bulle ni de chip. Titres en **Newsreader**, texte en **Manrope** (auto-hébergées via `@fontsource-variable`), icônes **Lucide** (`lucide-react`). Animations 200–300 ms neutralisées sous `prefers-reduced-motion`, y compris `flyTo`/`panTo` Leaflet.
 - **Zones** : Lomé `6.1375, 1.2125` (par défaut, zoom 12), Sotouboua `8.5667, 0.9833` (zoom 14).
 - **Rayons** : 1, 3 (défaut) et 5 km ; la bbox Overpass est un carré, le filtre final applique Haversine sur le rayon réel.
 - **Overpass** : endpoints `overpass-api.de` puis secours `overpass.kumi.systems` ; timeout client 25 s ; bascule automatique sur erreur ; aucun appel sur simple déplacement de carte.
 - **Cache** : `localStorage` préfixé `presdemoi.cache.` ; Overpass par clé `bbox (4 décimales) + catégories triées`, TTL 24 h ; Nominatim par clé `langue + requête normalisée`, TTL 7 jours (réponses non vides uniquement) ; erreurs jamais mises en cache.
 - **Nominatim** : soumission manuelle uniquement, file d'attente sérialisée, intervalle minimum 1 100 ms, timeout 15 s.
-- **PWA** : `vite-plugin-pwa` avec `registerType: 'autoUpdate'`, manifest FR, thème `#006a4e` ; cache tuiles Workbox `CacheFirst` (`osm-tiles`, 500 entrées max, 7 jours).
+- **PWA** : `vite-plugin-pwa` avec `registerType: 'autoUpdate'`, manifest FR, thème `#124636` (encre forêt), fond `#f4f0e6` ; cache tuiles Workbox `CacheFirst` (`osm-tiles`, 500 entrées max, 7 jours).
 - **leaflet.markercluster v2.0.0** : ne fournit que `dist/MarkerCluster.Default.css` (pas de `MarkerCluster.css`) ; import du groupe via `MarkerClusterGroup` depuis la racine du paquet.
 - **React StrictMode** : la recherche initiale est planifiée dans une microtâche annulable ; le premier effet (simulé puis nettoyé en développement) ne déclenche aucun appel réseau, un seul appel Overpass part au montage.
 - **Interaction carte / liste** : sélectionner un lieu déjà visible ne déplace pas la carte ; un lieu hors vue est recentré. L'alerte « La carte a bougé » n'apparaît que dans la liste de résultats, pas sur une fiche.
