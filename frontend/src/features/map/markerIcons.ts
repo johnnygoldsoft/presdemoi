@@ -3,14 +3,14 @@ import { getCategory, type CategoryId } from '../../lib/categories'
 
 function pinSvg(color: string, selected: boolean): string {
   const halo = selected
-    ? '<circle cx="18" cy="16.5" r="9.8" fill="none" stroke="#fbf9f4" stroke-width="1.4" opacity="0.9" />'
-    : '<circle cx="18" cy="16.5" r="9.8" fill="none" stroke="#fbf9f4" stroke-width="1" opacity="0.4" />'
+    ? '<circle cx="18" cy="16.5" r="9.8" fill="none" stroke="#ffffff" stroke-width="1.4" opacity="0.9" />'
+    : '<circle cx="18" cy="16.5" r="9.8" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.4" />'
 
   return [
     `<svg viewBox="0 0 36 44" width="100%" height="100%" aria-hidden="true" focusable="false">`,
-    `<path d="M18 1.5C9.4 1.5 2.5 8.2 2.5 16.5c0 9.8 11.7 21.7 15 25.1.3.3.7.3 1 0 3.3-3.4 15-15.3 15-25.1C33.5 8.2 26.6 1.5 18 1.5Z" fill="${color}" stroke="#fbf9f4" stroke-width="1.8" />`,
+    `<path d="M18 1.5C9.4 1.5 2.5 8.2 2.5 16.5c0 9.8 11.7 21.7 15 25.1.3.3.7.3 1 0 3.3-3.4 15-15.3 15-25.1C33.5 8.2 26.6 1.5 18 1.5Z" fill="${color}" stroke="#ffffff" stroke-width="1.8" />`,
     halo,
-    `<circle cx="18" cy="16.5" r="4.4" fill="#fbf9f4" />`,
+    `<circle cx="18" cy="16.5" r="4.4" fill="#ffffff" />`,
     `</svg>`,
   ].join('')
 }

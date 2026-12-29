@@ -21,28 +21,28 @@ export interface CategoryDefinition {
 export const CATEGORIES: readonly CategoryDefinition[] = [
   {
     id: 'health',
-    color: '#a33b33',
+    color: '#c2253f',
     labelKey: 'categories.health',
     descriptionKey: 'categories.health.description',
     osmFilters: ['amenity=pharmacy', 'amenity=hospital', 'amenity=clinic'],
   },
   {
     id: 'banks',
-    color: '#8a641e',
+    color: '#8a5a00',
     labelKey: 'categories.banks',
     descriptionKey: 'categories.banks.description',
     osmFilters: ['amenity=bank', 'amenity=atm', 'shop=mobile_money'],
   },
   {
     id: 'fuel',
-    color: '#365a73',
+    color: '#1f56d6',
     labelKey: 'categories.fuel',
     descriptionKey: 'categories.fuel.description',
     osmFilters: ['amenity=fuel'],
   },
   {
     id: 'food',
-    color: '#45663b',
+    color: '#0b7a4b',
     labelKey: 'categories.food',
     descriptionKey: 'categories.food.description',
     osmFilters: ['shop=supermarket', 'shop=convenience', 'shop=grocery'],

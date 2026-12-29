@@ -14,8 +14,8 @@
     "typecheck": "tsc -b"
   },
   "dependencies": {
-    "@fontsource-variable/manrope": "^6.0.0",
-    "@fontsource-variable/newsreader": "^6.0.1",
+    "@fontsource-variable/bricolage-grotesque": "^6.0.2",
+    "@fontsource-variable/figtree": "^6.0.0",
     "@tailwindcss/vite": "^4.3.5",
     "leaflet": "^1.9.4",
     "leaflet.markercluster": "^2.0.0",

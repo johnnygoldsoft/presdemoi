@@ -38,8 +38,8 @@ export function PlaceCard({
         onBlur={() => onHover?.(null)}
         aria-current={selected ? 'true' : undefined}
         className={[
-          'group relative flex w-full cursor-pointer items-center gap-3 px-3 py-3 text-left transition-colors duration-200',
-          selected ? 'bg-brand-50' : 'bg-paper-50 hover:bg-brand-50/55',
+          'group relative flex w-full cursor-pointer items-center gap-3 px-3 py-3.5 text-left transition-colors duration-200',
+          selected ? 'bg-brand-50' : 'bg-paper-50 hover:bg-brand-50',
         ].join(' ')}
       >
         {selected && (
@@ -51,7 +51,7 @@ export function PlaceCard({
         )}
 
         <span
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-paper-50 transition-transform duration-200 group-hover:scale-[1.05]"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-paper-50"
           style={{ backgroundColor: category.color }}
           aria-hidden="true"
         >
@@ -59,12 +59,12 @@ export function PlaceCard({
         </span>
 
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-sm font-semibold leading-snug text-ink">
+          <span className="block truncate text-[15px] font-bold leading-snug text-ink">
             {name}
           </span>
-          <span className="mt-1 flex min-w-0 items-center gap-1.5 text-[11px] leading-snug">
+          <span className="mt-1 flex min-w-0 items-center gap-1.5 text-xs leading-snug">
             <span
-              className="shrink-0 font-bold uppercase tracking-[0.1em]"
+              className="shrink-0 font-bold"
               style={{ color: category.color }}
             >
               {t(category.labelKey)}
@@ -81,7 +81,7 @@ export function PlaceCard({
         </span>
 
         <span className="flex shrink-0 items-center gap-1.5">
-          <span className="font-mono text-[11px] font-medium tabular-nums text-ink/80">
+          <span className="rounded-lg bg-sun px-2 py-1 font-serif text-[13px] font-extrabold tabular-nums text-ink">
             {formatDistance(place.distanceKm, language)}
           </span>
           <ChevronRight

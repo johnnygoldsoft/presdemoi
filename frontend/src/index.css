@@ -1,44 +1,45 @@
-@import '@fontsource-variable/newsreader';
-@import '@fontsource-variable/manrope';
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/figtree';
 @import 'tailwindcss';
 
 @theme {
   --font-sans:
-    'Manrope Variable', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue',
+    'Figtree Variable', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue',
     Arial, sans-serif;
-  --font-serif: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
+  --font-serif: 'Bricolage Grotesque Variable', Georgia, 'Times New Roman', serif;
   --font-mono:
     'Cascadia Code', 'Cascadia Mono', ui-monospace, SFMono-Regular, Menlo,
     Consolas, monospace;
 
-  /* Papier chaud, encre forêt, terre cuite : palette « Atlas de quartier ». */
-  --color-paper-50: #fbf9f4;
-  --color-paper-100: #f4f0e6;
-  --color-paper-200: #eae4d6;
-  --color-paper-300: #d8d0bf;
-  --color-line: #d8d1c2;
-  --color-ink: #16251d;
-  --color-muted: #5f6b62;
+  /* Plaques de rue : indigo, jaune zémidjan, blanc bleuté. */
+  --color-sun: #ffc21a;
+  --color-paper-50: #ffffff;
+  --color-paper-100: #e9ecf7;
+  --color-paper-200: #dde1f0;
+  --color-paper-300: #c5cbe2;
+  --color-line: #d9ddee;
+  --color-ink: #101a4d;
+  --color-muted: #545b7e;
 
-  --color-brand-50: #eef4ef;
-  --color-brand-100: #dce8df;
-  --color-brand-200: #bfd3c6;
-  --color-brand-300: #94b5a2;
-  --color-brand-400: #5f8f76;
-  --color-brand-500: #2f6f55;
-  --color-brand-600: #1d5a44;
-  --color-brand-700: #124636;
-  --color-brand-800: #0d3529;
-  --color-brand-900: #08241c;
+  --color-brand-50: #eef0ff;
+  --color-brand-100: #dee2ff;
+  --color-brand-200: #c2c9ff;
+  --color-brand-300: #98a3fa;
+  --color-brand-400: #6674ee;
+  --color-brand-500: #3d4bd6;
+  --color-brand-600: #2c38b8;
+  --color-brand-700: #202a91;
+  --color-brand-800: #18206f;
+  --color-brand-900: #101650;
 
-  --color-clay-50: #f7ece5;
-  --color-clay-100: #eed8ca;
-  --color-clay-200: #dfb59e;
-  --color-clay-300: #cb8b6a;
-  --color-clay-400: #b96843;
-  --color-clay-500: #a4512f;
-  --color-clay-600: #874026;
-  --color-clay-700: #69311e;
+  --color-clay-50: #fff0e8;
+  --color-clay-100: #ffdfce;
+  --color-clay-200: #ffbd9b;
+  --color-clay-300: #f89262;
+  --color-clay-400: #e56a32;
+  --color-clay-500: #b84a17;
+  --color-clay-600: #963a10;
+  --color-clay-700: #742c0c;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -155,13 +156,13 @@
   0%,
   100% {
     box-shadow:
-      0 0 0 4px rgb(164 81 47 / 0.18),
-      0 2px 6px rgb(22 37 29 / 0.3);
+      0 0 0 4px rgb(255 194 26 / 0.18),
+      0 2px 6px rgb(16 26 77 / 0.3);
   }
   50% {
     box-shadow:
-      0 0 0 8px rgb(164 81 47 / 0.05),
-      0 2px 6px rgb(22 37 29 / 0.3);
+      0 0 0 8px rgb(255 194 26 / 0.05),
+      0 2px 6px rgb(16 26 77 / 0.3);
   }
 }
 
@@ -206,7 +207,7 @@
 .leaflet-bar {
   border: 1px solid var(--color-line) !important;
   border-radius: 8px !important;
-  box-shadow: 0 2px 8px rgb(22 37 29 / 0.12) !important;
+  box-shadow: 0 2px 8px rgb(16 26 77 / 0.12) !important;
   overflow: hidden;
 }
 
@@ -237,7 +238,7 @@
 }
 
 .leaflet-control-scale-line {
-  background: rgb(251 249 244 / 0.92);
+  background: rgb(255 255 255 / 0.92);
   border: 1px solid var(--color-line);
   border-top: none;
   border-radius: 0 0 4px 4px;
@@ -251,7 +252,7 @@
   background-color: var(--color-ink);
   border: 0;
   border-radius: 6px;
-  box-shadow: 0 4px 12px rgb(22 37 29 / 0.2);
+  box-shadow: 0 4px 12px rgb(16 26 77 / 0.2);
   color: var(--color-paper-50);
   font-family: var(--font-sans);
   font-size: 11px;
@@ -271,7 +272,7 @@
   border-radius: 10px;
   box-shadow:
     inset 0 0 0 2px var(--color-paper-50),
-    0 2px 8px rgb(22 37 29 / 0.24);
+    0 2px 8px rgb(16 26 77 / 0.24);
   color: var(--color-paper-50);
   font-family: var(--font-sans);
   font-weight: 700;
@@ -318,7 +319,7 @@
   width: 100%;
   height: 100%;
   transform-origin: 50% 100%;
-  filter: drop-shadow(0 2px 2px rgb(22 37 29 / 0.28));
+  filter: drop-shadow(0 2px 2px rgb(16 26 77 / 0.28));
   transition:
     transform 200ms var(--ease-out-expo),
     filter 200ms ease;
@@ -328,7 +329,7 @@
 .place-pin:hover,
 .place-pin--selected {
   transform: scale(1.14) translateY(-2px);
-  filter: drop-shadow(0 4px 5px rgb(22 37 29 / 0.32));
+  filter: drop-shadow(0 4px 5px rgb(16 26 77 / 0.32));
 }
 
 .user-location-wrapper {
@@ -344,8 +345,8 @@
   background-color: var(--color-clay-500);
   border: 3px solid var(--color-paper-50);
   box-shadow:
-    0 0 0 4px rgb(164 81 47 / 0.18),
-    0 2px 6px rgb(22 37 29 / 0.3);
+    0 0 0 4px rgb(255 194 26 / 0.18),
+    0 2px 6px rgb(16 26 77 / 0.3);
   animation: user-pulse 2.8s ease-in-out infinite;
 }
 
@@ -363,3 +364,6 @@
     scroll-behavior: auto !important;
   }
 }
+
+::selection { background: var(--color-sun); }
+h1, h2, h3 { font-stretch: 90%; }

@@ -371,23 +371,19 @@ export function MapExplorerPage() {
   return (
     <main
       id="contenu"
-      className="relative flex min-h-0 flex-1 overflow-hidden bg-paper-100"
+      className="relative flex min-h-0 flex-1 overflow-hidden bg-paper-100 lg:gap-3 lg:p-3"
     >
       <aside
         aria-label={t('panel.contentLabel')}
-        className="motion-fade absolute inset-x-0 bottom-0 z-[1000] flex max-h-[82dvh] flex-col overflow-hidden rounded-t-2xl border-t border-line bg-paper-50 shadow-[0_-12px_40px_rgb(22_37_29/0.18)] lg:static lg:z-auto lg:order-first lg:h-full lg:max-h-none lg:w-[440px] lg:shrink-0 lg:rounded-none lg:border-r lg:border-t-0 lg:shadow-none"
+        className="motion-fade absolute inset-x-0 bottom-0 z-[1000] flex max-h-[82dvh] flex-col overflow-hidden rounded-t-3xl border-t border-line bg-paper-50 shadow-[0_-12px_40px_rgb(22_37_29/0.18)] lg:static lg:z-auto lg:order-first lg:h-full lg:max-h-none lg:w-[430px] lg:shrink-0 lg:rounded-3xl lg:border-t-0 lg:shadow-[0_18px_50px_rgb(16_26_77/0.14)]"
       >
-        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-line px-4 py-3.5 sm:px-5">
+        <div className="flex shrink-0 items-center justify-between gap-3 border-b-4 border-sun bg-brand-800 px-4 py-4 sm:px-5 lg:py-6">
           <div className="flex min-w-0 items-center gap-3">
-            <span
-              className="hidden h-9 w-0.5 shrink-0 bg-clay-500 sm:block"
-              aria-hidden="true"
-            />
             <div className="min-w-0">
-              <h1 className="truncate font-serif text-[22px] font-semibold leading-tight tracking-[-0.015em] text-ink">
+              <h1 className="font-serif text-[22px] font-extrabold leading-[1.05] tracking-tight text-white lg:text-[30px]">
                 {t('panel.title')}
               </h1>
-              <p className="mt-0.5 truncate text-[11px] text-muted">
+              <p className="mt-1.5 text-xs text-brand-200">
                 {t('panel.subtitle')}
               </p>
             </div>
@@ -396,19 +392,19 @@ export function MapExplorerPage() {
             <span
               className={[
                 'inline-flex items-center gap-1.5 text-[11px] font-semibold',
-                online ? 'text-brand-700' : 'text-clay-700',
+                online ? 'text-white' : 'text-clay-200',
               ].join(' ')}
             >
               <span
                 className={[
                   'h-1.5 w-1.5 rounded-full',
-                  online ? 'bg-brand-600' : 'bg-clay-500',
+                  online ? 'bg-sun' : 'bg-clay-400',
                 ].join(' ')}
                 aria-hidden="true"
               />
               {online ? t('status.online') : t('status.offline')}
             </span>
-            <span className="h-5 w-px bg-line" aria-hidden="true" />
+            
             <button
               type="button"
               aria-expanded={panelOpen}
@@ -515,7 +511,7 @@ export function MapExplorerPage() {
         </div>
       </aside>
 
-      <div className="relative min-h-0 flex-1">
+      <div className="relative min-h-0 flex-1 overflow-hidden lg:rounded-3xl">
         <div
           role="region"
           aria-label={t('map.label')}
@@ -534,17 +530,17 @@ export function MapExplorerPage() {
 
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-3 top-[92px] z-[800] hidden items-center gap-2 rounded-md border border-line bg-paper-50/95 px-3 py-2 shadow-[0_2px_8px_rgb(22_37_29/0.08)] sm:flex"
+          className="pointer-events-none absolute left-3 top-[92px] z-[800] hidden items-center gap-2 rounded-full bg-brand-800 px-4 py-2 text-white shadow-[0_2px_8px_rgb(22_37_29/0.08)] sm:flex"
         >
           <Compass
-            className="h-3.5 w-3.5 text-clay-600"
+            className="h-3.5 w-3.5 text-sun"
             strokeWidth={1.75}
           />
-          <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-ink">
+          <span className="text-xs font-bold">
             {zoneName}
           </span>
-          <span className="h-3 w-px bg-line" />
-          <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
+          <span className="h-3 w-px bg-white/30" />
+          <span className="text-xs text-brand-200">
             {radiusLabel}
           </span>
         </div>
